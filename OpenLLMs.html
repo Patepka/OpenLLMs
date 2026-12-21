@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open LLMs — Open Large Language Models</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================ */
+        /* CORE VARIABLES & RESET */
+        /* ============================================ */
+        :root {
+            --bg-dark: #0a0b14;
+            --bg-card: rgba(25, 30, 50, 0.6);
+            --primary: #6c8cff;
+            --accent: #ff7e5f;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a8b8;
+            --gradient-1: linear-gradient(135deg, #6c8cff 0%, #2d4af9 100%);
+            --gradient-2: linear-gradient(135deg, #ff7e5f 0%, #feb233 100%);
+            --gradient-3: linear-gradient(135deg, #00b896 0%, #00cec9 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ============================================ */
+        /* LAYOUT & SCROLLING SCREENS */
+        /* ============================================ */
+        .screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* ============================================ */
+        /* ANIMATIONS & EFFECTS */
+        /* ============================================ */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 30px rgba(108, 140, 255, 0.5);
+        }
+
+        /* ============================================ */
+        /* SCREEN 1 — HERO */
+        /* ============================================ */
+        .hero-screen {
+            background: radial-gradient(ellipse at center, #1a1f3a 0%, var(--bg-dark) 70%);
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            background: linear-gradient(90deg, #ffffff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin-bottom: 3rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background: var(--gradient-1);
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(108, 140, 255, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 40px rgba(108, 140, 255, 0.5);
+        }
+
+        /* ============================================ */
+        /* SCREEN 2 — FEATURES */
+        /* ============================================ */
+        .features-screen {
+            background: linear-gradient(180deg, #0a0b14 0%, #131625 100%);
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+            box-shadow: 0 24px 60px rgba(108, 140, 255, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* ============================================ */
+        /* SCREEN 3 — HARDWARE (RTX & RX) */
+        /* ============================================ */
+        .hardware-screen {
+            background: linear-gradient(180deg, #0a0b14 0%, #0f121e 100%);
+        }
+
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .gpu-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gpu-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .gpu-badge {
+            font-size: 0.9rem;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            background: rgba(108, 140, 255, 0.2);
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .gpu-card h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .gpu-specs-list {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .gpu-specs-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--text-secondary);
+        }
+
+        .gpu-specs-list li:last-child {
+            border-bottom: none;
+        }
+
+        .gpu-specs-list strong {
+            color: var(--text-primary);
+        }
+
+        /* ============================================ */
+        /* SCREEN 4 — MODELS & ARCHITECTURE */
+        /* ============================================ */
+        .models-screen {
+            background: linear-gradient(180deg, #0a0b14 0%, #131625 100%);
+        }
+
+        .model-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .model-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .model-badge {
+            font-size: 0.75rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            background: rgba(254, 178, 51, 0.2);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .model-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .model-meta {
+            display: flex;
+            gap: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 1.5rem;
+        }
+
+        .model-meta span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .architecture-diagram {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* ============================================ */
+        /* SCREEN 5 — CTA / GET STARTED */
+        /* ============================================ */
+        .cta-screen {
+            background: linear-gradient(135deg, #0a0b14 0%, #1a1f3a 50%, #2d3a5e 100%);
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #ffffff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-content p {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin-bottom: 3rem;
+        }
+
+        .quick-start-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 4rem auto 3rem;
+        }
+
+        .quick-step {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem 1.8rem;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .step-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            opacity: 0.15;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .quick-step h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .quick-step p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ============================================ */
+        /* RESPONSIVE */
+        /* ============================================ */
+        @media (max-width: 768px) {
+            .screen {
+                padding: 3rem 1.5rem;
+            }
+
+            .features-grid,
+            .hardware-grid,
+            .quick-start-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .model-meta {
+                flex-wrap: wrap;
+                gap: 0.8rem;
+            }
+        }
+
+        /* ============================================ */
+        /* UTILITY CLASSES */
+        /* ============================================ */
+        .text-center { text-align: center; }
+        .text-gradient {
+            background: linear-gradient(90deg, #ffffff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ============================================ */
+        /* BACKGROUND DECORATIONS */
+        /* ============================================ */
+        .bg-decoration {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(108, 140, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .bg-decoration-1 {
+            width: 600px;
+            height: 600px;
+            top: -30%;
+            left: -20%;
+        }
+
+        .bg-decoration-2 {
+            width: 400px;
+            height: 400px;
+            bottom: 10%;
+            right: -15%;
+            background: radial-gradient(circle, rgba(254, 178, 51, 0.08) 0%, transparent 70%);
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: HERO -->
+    <section class="screen hero-screen" id="hero">
+        <div class="bg-decoration bg-decoration-1"></div>
+        <div class="container text-center">
+            <h1 class="glow-text floating">Open LLMs</h1>
+            <p>Откройте для себя мир открытых больших языковых моделей. 
+               Прозрачность, гибкость и полный контроль над интеллектом, который вы используете.</p>
+            <a href="#features" class="cta-button">Исследовать</a>
+        </div>
+    </section>
+
+    <!-- SCREEN 2: FEATURES -->
+    <section class="screen features-screen" id="features">
+        <div class="container">
+            <h2 class="section-title text-gradient">Почему Open LLMs?</h2>
+            <p style="text-align: center; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                Открытые модели — это не просто код. Это философия прозрачности и совместного развития.
+            </p>
+
+            <div class="features-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">🔓</div>
+                    <h3>Полная прозрачность</h3>
+                    <p>Вы можете изучить архитектуру, понять логику принятия решений и адаптировать модель под свои нужды.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Быстрая кастомизация</h3>
+                    <p>Добавляйте новые данные, дообучайте на своих задачах и создавайте специализированные версии за часы.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🏗️</div>
+                    <h3>Модульная архитектура</h3>
+                    <p>Смешивайте компоненты, выбирайте токенизаторы и создавайте гибридные системы под конкретные сценарии.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Сообщество и совместное развитие</h3>
+                    <p>Миллионы разработчиков улучшают модели вместе. Каждый вклад делает экосистему сильнее.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Бесплатно и без лицензий</h3>
+                    <p>Используйте модели в коммерческих проектах без ограничений. Никаких скрытых платежей.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Многоязычность</h3>
+                    <p>Открытые модели часто лучше поддерживают редкие языки и диалекты благодаря разнообразию данных.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 3: HARDWARE (RTX & RX) -->
+    <section class="screen hardware-screen" id="hardware">
+        <div class="bg-decoration bg-decoration-2"></div>
+        <div class="container">
+            <h2 class="section-title text-gradient">Минимальные характеристики железа</h2>
+            <p style="text-align: center; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                Для запуска и дообучения open LLMs вам понадобятся мощные GPU. 
+                Ниже приведены альтернативы на базе Nvidia RTX и AMD RX.
+            </p>
+
+            <div class="hardware-grid">
+                <!-- RTX -->
+                <article class="gpu-card">
+                    <div class="gpu-header">
+                        <span class="gpu-badge">Nvidia</span>
+                        <h3>Nvidia GeForce RTX 4090</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Флагман для локального запуска и дообучения больших моделей.
+                    </p>
+
+                    <ul class="gpu-specs-list">
+                        <li><span>VRAM</span> <strong>24 GB GDDR6X</strong></li>
+                        <li><span>CUDA Cores</span> <strong>16384</strong></li>
+                        <li><span>Tensor Cores</span> <strong>4th Gen (FP8, FP16)</strong></li>
+                        <li><span>Memory Bandwidth</span> <strong>1008 GB/s</strong></li>
+                        <li><span>Power</span> <strong>450W TDP</strong></li>
+                    </ul>
+
+                    <p style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        ✅ Идеально для LLaMA-3, Mistral, Qwen — до 7B/8B параметров с квантованием.
+                    </p>
+                </article>
+
+                <!-- RTX Mid-range -->
+                <article class="gpu-card">
+                    <div class="gpu-header">
+                        <span class="gpu-badge">Nvidia</span>
+                        <h3>Nvidia GeForce RTX 4070 Ti Super</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Отличный баланс цены и производительности для энтузиастов.
+                    </p>
+
+                    <ul class="gpu-specs-list">
+                        <li><span>VRAM</span> <strong>16 GB GDDR6X</strong></li>
+                        <li><span>CUDA Cores</span> <strong>8448</strong></li>
+                        <li><span>Tensor Cores</span> <strong>4th Gen (FP8, FP16)</strong></li>
+                        <li><span>Memory Bandwidth</span> <strong>736 GB/s</strong></li>
+                        <li><span>Power</span> <strong>285W TDP</strong></li>
+                    </ul>
+
+                    <p style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        ✅ LLaMA-3 8B, Mistral 7B — с квантованием (Q4/Q5).
+                    </p>
+                </article>
+
+                <!-- RX -->
+                <article class="gpu-card">
+                    <div class="gpu-header">
+                        <span class="gpu-badge">AMD</span>
+                        <h3>AMD Radeon RX 7900 XTX</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Мощная альтернатива с поддержкой ROCm и Vulkan.
+                    </p>
+
+                    <ul class="gpu-specs-list">
+                        <li><span>VRAM</span> <strong>24 GB GDDR6</strong></li>
+                        <li><span>RDNA 3 Cores</span> <strong>7680 (CDNA)</strong></li>
+                        <li><span>Compute Units</span> <strong>128</strong></li>
+                        <li><span>Memory Bandwidth</span> <strong>960 GB/s</strong></li>
+                        <li><span>Power</span> <strong>355W TDP</strong></li>
+                    </ul>
+
+                    <p style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        ✅ LLaMA-3 8B, Mistral 7B — через ROCm (Linux). FP16/FP8 инференс.
+                    </p>
+                </article>
+
+                <!-- RX Mid-range -->
+                <article class="gpu-card">
+                    <div class="gpu-header">
+                        <span class="gpu-badge">AMD</span>
+                        <h3>AMD Radeon RX 7600 XT</h3>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Бюджетный вариант для старта с open LLMs.
+                    </p>
+
+                    <ul class="gpu-specs-list">
+                        <li><span>VRAM</span> <strong>12 GB GDDR6</strong></li>
+                        <li><span>RDNA 3 Cores</span> <strong>4096 (CDNA)</strong></li>
+                        <li><span>Compute Units</span> <strong>64</strong></li>
+                        <li><span>Memory Bandwidth</span> <strong>512 GB/s</strong></li>
+                        <li><span>Power</span> <strong>180W TDP</strong></li>
+                    </ul>
+
+                    <p style="margin-top: 1.5rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        ✅ LLaMA-3 8B — квантование Q4/Q5, ROCm (Linux).
+                    </p>
+                </article>
+            </div>
+
+            <div style="margin-top: 3rem; padding: 2rem; background: rgba(255,255,255,0.03); border-radius: 16px;">
+                <h4 style="font-size: 1.1rem; margin-bottom: 1rem;">💡 Рекомендация:</h4>
+                <p style="color: var(--text-secondary);">
+                    Для комфортного запуска и дообучения open LLMs минимально требуется 
+                    <strong>Nvidia RTX 4070 Ti Super (16 GB)</strong> или 
+                    <strong>AMD RX 7900 XTX (24 GB)</strong>. 
+                    Модели с квантованием Q4/Q5 помещаются на GPU с 12–16 ГБ VRAM.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 4: MODELS & ARCHITECTURE -->
+    <section class="screen models-screen" id="models">
+        <div class="container">
+            <h2 class="section-title text-gradient">Популярные Open LLMs</h2>
+            <p style="text-align: center; color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                Эти модели открыты под лицензией Apache 2.0 или MIT и доступны для локального запуска.
+            </p>
+
+            <div class="model-card">
+                <div class="model-header">
+                    <span class="model-badge">Apache 2.0</span>
+                    <h3>Mistral 7B / Mistral Large</h3>
+                </div>
+                <div class="model-meta">
+                    <span><strong>Параметры:</strong> 7B / 32B</span>
+                    <span><strong>Токенизатор:</strong> Byte-level BPE</span>
+                    <span><strong>Архитектура:</strong> Transformer (MoE в Large)</span>
+                </div>
+                <p style="color: var(--text-secondary);">
+                    Французская модель с выдающейся производительностью при малом размере. 
+                    Отличная поддержка русского языка, быстрая инференция.
+                </p>
+
+                <div class="architecture-diagram">
+                    <h4 style="font-size: 1rem; margin-bottom: 1rem;">🏗️ Архитектура (Mistral 7B)</h4>
+                    <ul style="list-style: none; color: var(--text-secondary); font-size: 0.95rem;">
+                        <li>• Self-Attention layers × 32</li>
+                        <li>• MLP: SwiGLU activation, GQA (Grouped Query Attention)</li>
+                        <li>• RMSNorm после каждого слоя</li>
+                        <li>• RoPE positional embeddings</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <div class="model-header">
+                    <span class="model-badge">MIT</span>
+                    <h3>LLaMA 3 (8B / 70B)</h3>
+                </div>
+                <div class="model-meta">
+                    <span><strong>Параметры:</strong> 8B / 405B</span>
+                    <span><strong>Токенизатор:</strong> Byte-level BPE (128K)</span>
+                    <span><strong>Архитектура:</strong> Transformer, MoE в 70B</span>
+                </div>
+                <p style="color: var(--text-secondary);">
+                    Meta's flagship open model. 
+                    Значительное улучшение качества по сравнению с LLaMA 2. 
+                    Поддержка многоязычного обучения.
+                </p>
+
+                <div class="architecture-diagram">
+                    <h4 style="font-size: 1rem; margin-bottom: 1rem;">🏗️ Архитектура (LLaMA 3 8B)</h4>
+                    <ul style="list-style: none; color: var(--text-secondary); font-size: 0.95rem;">
+                        <li>• Self-Attention layers × 32</li>
+                        <li>• MLP: SwiGLU, GQA (8 heads)</li>
+                        <li>• RMSNorm + RoPE</li>
+                        <li>• Flash Attention для ускорения инференса</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <div class="model-header">
+                    <span class="model-badge">MIT</span>
+                    <h3>Qwen 2.5 (7B / 14B / 72B)</h3>
+                </div>
+                <div class="model-meta">
+                    <span><strong>Параметры:</strong> 7B–72B</span>
+                    <span><strong>Токенизатор:</strong> Byte-level BPE (150K)</span>
+                    <span><strong>Архитектура:</strong> Transformer, MoE в больших версиях</span>
+                </div>
+                <p style="color: var(--text-secondary);">
+                    Alibaba's open model с превосходной поддержкой китайского и английского. 
+                    Отличная математика и код-генерация.
+                </p>
+
+                <div class="architecture-diagram">
+                    <h4 style="font-size: 1rem; margin-bottom: 1rem;">🏗️ Архитектура (Qwen 2.5)</h4>
+                    <ul style="list-style: none; color: var(--text-secondary); font-size: 0.95rem;">
+                        <li>• Self-Attention layers × 32–80</li>
+                        <li>• MLP: SwiGLU, GQA (16 heads)</li>
+                        <li>• RMSNorm + RoPE (long context до 128K)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <div class="model-header">
+                    <span class="model-badge">Apache 2.0</span>
+                    <h3>Gemma (2B / 9B)</h3>
+                </div>
+                <div class="model-meta">
+                    <span><strong>Параметры:</strong> 2B / 9B</span>
+                    <span><strong>Токенизатор:</strong> Byte-level BPE (102K)</span>
+                    <span><strong>Архитектура:</strong> Transformer, MoE в 9B</span>
+                </div>
+                <p style="color: var(--text-secondary);">
+                    Google's lightweight open model. 
+                    Отличная производительность при малом размере, быстрая инференция на потребительском железе.
+                </p>
+
+                <div class="architecture-diagram">
+                    <h4 style="font-size: 1rem; margin-bottom: 1rem;">🏗️ Архитектура (Gemma 9B)</h4>
+                    <ul style="list-style: none; color: var(--text-secondary); font-size: 0.95rem;">
+                        <li>• Self-Attention layers × 28</li>
+                        <li>• MLP: SwiGLU, GQA (8 heads)</li>
+                        <li>• RMSNorm + RoPE</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCREEN 5: CTA / GET STARTED -->
+    <section class="screen cta-screen" id="cta">
+        <div class="container text-center">
+            <h2 class="text-gradient">Начните работать с Open LLMs сегодня</h2>
+            <p style="max-width: 650px; margin: 0 auto;">
+                Выберите подходящую модель, настройте окружение и начните экспериментировать. 
+                Сообщество открытого ИИ растёт — присоединяйтесь!
+            </p>
+
+            <div class="quick-start-grid">
+                <article class="quick-step">
+                    <div class="step-number">01</div>
+                    <h4>Выберите модель</h4>
+                    <p>Мistral, LLaMA 3, Qwen — все доступны на Hugging Face.</p>
+                </article>
+
+                <article class="quick-step">
+                    <div class="step-number">02</div>
+                    <h4>Установите окружение</h4>
+                    <p>Ollama, LM Studio или vLLM для быстрого запуска.</p>
+                </article>
+
+                <article class="quick-step">
+                    <div class="step-number">03</div>
+                    <h4>Запустите локально</h4>
+                    <p>Без API ключей, без облака — всё на вашем железе.</p>
+                </article>
+
+                <article class="quick-step">
+                    <div class="step-number">04</div>
+                    <h4>Кастомизируйте</h4>
+                    <p>Добавьте свои данные, дообучите или смешайте модели.</p>
+                </article>
+
+                <article class="quick-step">
+                    <div class="step-number">05</div>
+                    <h4>Интегрируйте</h4>
+                    <p>В свой проект: чат-боты, генерация кода, анализ текста.</p>
+                </article>
+
+                <article class="quick-step">
+                    <div class="step-number">06</div>
+                    <h4>Делитесь опытом</h4>
+                    <p>Вклад в сообщество — от баг-репортов до новых архитектур.</p>
+                </article>
+            </div>
+
+            <a href="#hero" class="cta-button">Вернуться наверх</a>
+        </div>
+    </section>
+
+    <!-- Footer (optional, can be part of last screen) -->
+    <footer style="padding: 2rem; text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+        <p>Open LLMs Landing Page — © 2025</p>
+    </footer>
+
+    <!-- Smooth scroll script (optional, for older browsers) -->
+    <script>
+        // Add subtle parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            document.querySelectorAll('.bg-decoration').forEach(el => {
+                el.style.transform = `translateY(${scrolled * 0.1}px)`;
+            });
+        });
+
+        // Smooth anchor scrolling for older browsers
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        console.log('🚀 Open LLMs Landing Page loaded successfully!');
+    </script>
+</body>
+</html>
